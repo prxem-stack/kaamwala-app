@@ -65,6 +65,8 @@ export default function TabsLayout() {
           }}
         />
       </Tabs>
+      {Platform.OS === "android" && <View pointerEvents="none" style={{position: "absolute", left: 0, right: 0, bottom: 0, height: insets.bottom + 10, backgroundColor: colors.surface}} />}
+
 
 
     </View>
