@@ -3,10 +3,12 @@ import { Redirect, Tabs } from "expo-router";
 import { View, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, shadow } from "@/src/theme";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@/src/auth";
 
 export default function TabsLayout() {
   const { user, loading } = useAuth();
+  const insets = useSafeAreaInsets();
   if (loading) return null;
   if (!user) return <Redirect href="/onboarding" />;
   const isWorker = user?.role === "worker";
@@ -24,7 +26,7 @@ export default function TabsLayout() {
     ...shadow.card,
             backgroundColor: "rgba(25,45,60,0.65)",
             position: "absolute",
-            left: 14, right: 14, bottom: Platform.OS === "ios" ? 14 : 10,
+            left: 14, right: 14, bottom: Platform.OS === "android" ? insets.bottom + 10 : 14,
             borderRadius: 28,
             overflow: "hidden",
             borderTopWidth: 1,
