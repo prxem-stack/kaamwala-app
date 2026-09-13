@@ -1,5 +1,6 @@
+import { AdBanner } from "@/src/components/AdBanner";
 import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import {
   View,
   Text,
@@ -283,7 +284,8 @@ export default function Home() {
             </Text>
           </View>
         ) : (
-          posts.map((p) => (
+          posts.map((p, index) => (
+            <Fragment key={p.id}>
             <Pressable
               key={p.id}
               testID={`post-card-${p.id}`}
@@ -327,6 +329,8 @@ export default function Home() {
                 contentFit="cover"
               />
             </Pressable>
+            {isWorker && index === 4 && <AdBanner />}
+            </Fragment>
           ))
         )}
       </ScrollView>

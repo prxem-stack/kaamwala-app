@@ -1,3 +1,4 @@
+import { AdsPrivacy } from "@/src/components/AdsPrivacy";
 import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
 import { PrivateImage } from "@/src/components/PrivateImage";
 import { useEffect, useState } from "react";
@@ -412,6 +413,7 @@ export default function Profile() {
             )}
           </View>}
 
+          <AdsPrivacy />
           <Pressable onPress={() => router.push("/legal?type=privacy")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Privacy Policy</Text></Pressable>
           <Pressable onPress={() => router.push("/safety")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Safety & blocked accounts</Text></Pressable>
           <Pressable onPress={() => router.push("/legal?type=terms")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Terms & Support</Text></Pressable>

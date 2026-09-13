@@ -1,5 +1,6 @@
+import { AdBanner } from "@/src/components/AdBanner";
 import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
-import { useCallback, useState } from 'react';
+import { Fragment, useCallback, useState } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, ActivityIndicator, StyleSheet, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -33,12 +34,12 @@ export default function Services() {
  <Pressable disabled={busy||photos.length>=3} onPress={photo}><Text style={s.link}>Add work photo ({photos.length}/3)</Text></Pressable>
  <Text style={s.muted}>Your service details and photos will be visible to signed-in customers.</Text>
  <Pressable disabled={busy} style={s.button} onPress={publish}><Text style={s.buttonText}>{busy?'Please wait…':'Publish service'}</Text></Pressable>
- </View>:<>{loading?<ActivityIndicator color={colors.brand}/>:!rows.length?<Text style={s.muted}>{worker?'Post your first service so customers can find your work.':'No services posted yet.'}</Text>:rows.map(p=><View key={p.id} style={s.card}><GlassSurface />
+ </View>:<>{loading?<ActivityIndicator color={colors.brand}/>:!rows.length?<Text style={s.muted}>{worker?'Post your first service so customers can find your work.':'No services posted yet.'}</Text>:rows.map((p,index)=><Fragment key={p.id}><View style={s.card}><GlassSurface />
  <Text style={s.title}>{p.category_name}</Text><Text style={s.text}>{p.user_name} · {p.reviews_count?`★ ${p.rating}`:'No ratings yet'}</Text><Text style={s.text}>{p.description}</Text><Text style={s.link}>From ₹{p.rate} / service</Text><Text style={s.muted}>{p.area}, {p.city}</Text>
  <ScrollView horizontal>{p.photos.map((url:string)=><PrivateImage key={url} uri={url} style={{width:160,height:120,marginRight:10,borderRadius:12}}/>)}</ScrollView>
  <Pressable onPress={()=>router.push(`/person/${p.user_id}`)}><Text style={s.link}>View profile & reviews →</Text></Pressable>
  {worker?<Pressable disabled={busy} onPress={()=>remove(p.id)}><Text style={{color:colors.error}}>Remove service post</Text></Pressable>:<Pressable onPress={()=>router.push(`/safety?peerId=${p.user_id}`)}><Text style={s.muted}>Report / block worker</Text></Pressable>}
- </View>)}</>}
+ </View>{!worker && index===4 && <AdBanner />}</Fragment>)}</>}
  </ScrollView></SafeAreaView>;
 }
 const s=StyleSheet.create({screen:{flex:1,backgroundColor:"transparent"},content:{padding:20,paddingBottom:50,gap:18},title:{fontSize:24,fontWeight:'800',color:colors.onSurface},text:{fontSize:16,color:colors.onSurface,lineHeight:24},muted:{fontSize:14,color:colors.onSurfaceMuted,lineHeight:22},link:{color:colors.brand,fontSize:16,paddingVertical:7},button:{padding:17,borderRadius:radius.md,backgroundColor:colors.brand},buttonText:{color:colors.onBrand,fontWeight:'800',textAlign:'center'},card:{padding:20,gap:12,borderRadius:radius.lg,backgroundColor:colors.surfaceSecondary,...shadow.card},input:{padding:14,color:colors.onSurface,backgroundColor:colors.surfaceSecondary,borderColor:colors.border,borderWidth:1,borderRadius:radius.md},wrap:{flexDirection:'row',flexWrap:'wrap',gap:10},chip:{padding:12,borderWidth:1,borderColor:colors.border,borderRadius:radius.md}});
