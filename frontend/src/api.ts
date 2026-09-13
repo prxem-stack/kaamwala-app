@@ -37,6 +37,7 @@ async function req(path: string, opts: RequestInit = {}) {
 }
 
 export const api = {
+  listConversations: () => req("/conversations"),
   listServices: (mine = false) => req(`/services?mine=${mine}`),
   createService: (data: any) => req("/services", {method: "POST", body: JSON.stringify(data)}),
   deleteService: (id: string) => req(`/services/${id}`, {method: "DELETE"}),

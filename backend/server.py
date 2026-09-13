@@ -851,6 +851,37 @@ async def list_messages(post_id: str, user_a: str, user_b: str):
     return [Message(**_clean(d)) for d in docs]
 
 
+@api_router.get("/conversations")
+async def list_conversations(request: Request):
+    viewer = request.state.account
+    if not viewer:
+        raise HTTPException(401, "Please sign in")
+    uid = viewer["id"]
+    rows = await db.messages.find({"$or": [{"from_user_id": uid}, {"to_user_id": uid}]}).sort("created_at", -1).to_list(None)
+    seen, result = set(), []
+    for message in rows:
+        peer_id = message["to_user_id"] if message["from_user_id"] == uid else message["from_user_id"]
+        key = (message["post_id"], peer_id)
+        if key in seen:
+            continue
+        seen.add(key)
+        peer = await db.users.find_one({"id": peer_id})
+        post = await db.posts.find_one({"id": message["post_id"]})
+        if not peer or peer.get("suspended") or await authentication.blocked(uid, peer_id) or not post:
+            continue
+        if post["user_id"] not in {uid, peer_id}:
+            continue
+        worker_id = peer_id if post["user_id"] == uid else uid
+        if post.get("status") != "active" and post.get("accepted_worker_id") != worker_id:
+            continue
+        result.append({"post_id": post["id"], "peer_id": peer_id, "peer_name": peer["name"],
+                       "category_name": post["category_name"], "last_message": message.get("text") or "Photo",
+                       "created_at": message["created_at"]})
+        if len(result) >= 100:
+            break
+    return result
+
+
 # Reviews
 @api_router.post("/reviews", response_model=Review)
 async def create_review(payload: CreateReviewIn):

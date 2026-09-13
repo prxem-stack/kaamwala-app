@@ -45,6 +45,7 @@ export default function TabsLayout() {
             ),
           }}
         />
+        <Tabs.Screen name="chats" options={{ title: "Chat", tabBarIcon: ({color, focused}) => <Ionicons name={focused ? "chatbubbles" : "chatbubbles-outline"} color={color} size={22}/> }}/>
         <Tabs.Screen
           name="profile"
           options={{
