@@ -406,6 +406,8 @@ export default function Profile() {
           </View>}
 
           <Pressable onPress={() => router.push("/legal?type=privacy")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Privacy Policy</Text></Pressable>
+          <Pressable onPress={() => router.push("/safety")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Safety & blocked accounts</Text></Pressable>
+          {user.is_admin && <Pressable onPress={() => router.push("/admin/reports")} style={styles.adminBtn}><Text style={styles.adminText}>Admin: Review reports</Text></Pressable>}
           <Pressable onPress={() => router.push("/legal?type=terms")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Terms & Support</Text></Pressable>
           <Pressable onPress={() => router.push("/delete-account")} style={styles.logoutBtn}><Text style={{color: colors.error}}>Delete account</Text></Pressable>
           <Pressable testID="btn-logout" onPress={onLogout} style={styles.logoutBtn}>

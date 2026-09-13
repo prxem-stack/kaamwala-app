@@ -45,6 +45,7 @@ export default function Chat() {
       setMessages(msgs);
       if (peer) setPeerName(peer.name);
     } catch (e: any) {
+      if (e?.status === 403 || e?.status === 404) setMessages([]);
       setError(e?.message || "Messages could not load. Retrying…");
     } finally {
       setLoading(false);
@@ -103,6 +104,7 @@ export default function Chat() {
             <View style={styles.avatar}><Text style={styles.avatarText}>{peerName?.[0] || "?"}</Text></View>
             <Text style={styles.name} testID="chat-peer-name">{peerName || "User"}</Text>
           </View>
+          <Pressable accessibilityLabel="Report or block account" onPress={() => router.push(`/safety?peerId=${peerId}&postId=${postId}`)}><Ionicons name="shield-outline" color={colors.brand} size={24} /></Pressable>
         </View>
 
         {loading ? (

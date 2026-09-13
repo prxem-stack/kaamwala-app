@@ -8,6 +8,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo.errors import DuplicateKeyError
 from authentication import Authentication, digest, hash_password, verify_password, password_work
 from account_deletion import remove_account
+from moderation import register_moderation
 import secrets
 import os
 import logging
@@ -523,6 +524,9 @@ async def get_user(user_id: str, request: Request):
     doc = await db.users.find_one({"id": user_id})
     if not doc:
         raise HTTPException(status_code=404, detail="User not found")
+    viewer = request.state.account
+    if viewer and viewer["id"] != user_id and not viewer.get("is_admin") and (doc.get("suspended") or await authentication.blocked(viewer["id"], user_id)):
+        raise HTTPException(404, "User unavailable")
     return User(**_clean(authentication.public_user(doc, request)))
 
 
@@ -582,6 +586,9 @@ async def create_post(payload: CreateWorkPostIn):
 @api_router.get("/posts", response_model=List[WorkPost])
 async def list_posts(request: Request, city: Optional[str] = None, category_id: Optional[str] = None):
     query = {"status": {"$in": ["active", "in_progress", "work_started"]}}
+    query["moderation_hidden"] = {"$ne": True}
+    if request.state.account:
+        query["user_id"] = {"$nin": await authentication.hidden_users(request.state.account["id"])}
     if city:
         query["address.city"] = {"$regex": f"^{re.escape(city)}$", "$options": "i"}
     if category_id:
@@ -602,6 +609,10 @@ async def get_post(post_id: str, request: Request):
     doc = await db.posts.find_one({"id": post_id})
     if not doc:
         raise HTTPException(status_code=404, detail="Post not found")
+    viewer = request.state.account
+    if viewer and not viewer.get("is_admin") and viewer["id"] != doc["user_id"]:
+        if doc.get("moderation_hidden") or doc["user_id"] in await authentication.hidden_users(viewer["id"]):
+            raise HTTPException(404, "Post unavailable")
     return WorkPost(**_clean(authentication.public_post(doc, request)))
 
 
@@ -617,6 +628,8 @@ async def create_bid(payload: CreateBidIn):
     post = await db.posts.find_one({"id": payload.post_id})
     if not post:
         raise HTTPException(status_code=404, detail="Post not found")
+    if await authentication.blocked(payload.worker_id, post["user_id"]) or post.get("moderation_hidden"):
+        raise HTTPException(403, "This job is unavailable")
     if post.get("status") != "active" or datetime.fromisoformat(post["expires_at"]) <= datetime.now(timezone.utc):
         raise HTTPException(status_code=409, detail="This job is no longer accepting bids")
     worker = await db.users.find_one({"id": payload.worker_id})
@@ -658,6 +671,8 @@ async def list_post_bids(post_id: str, request: Request):
             raise HTTPException(404, "Post not found")
         if post["user_id"] != request.state.account["id"]:
             query["worker_id"] = request.state.account["id"]
+        else:
+            query["worker_id"] = {"$nin": await authentication.hidden_users(request.state.account["id"])}
     docs = await db.bids.find(query).sort("created_at", -1).to_list(200)
     return [Bid(**_clean(d)) for d in docs]
 
@@ -676,6 +691,8 @@ async def accept_bid(bid_id: str, customer_id: str):
     post = await db.posts.find_one({"id": bid["post_id"]})
     if not post or post.get("user_id") != customer_id:
         raise HTTPException(status_code=403, detail="Only the customer who posted this work can hire")
+    if bid["worker_id"] in await authentication.hidden_users(customer_id):
+        raise HTTPException(403, "This worker is unavailable")
     if post.get("accepted_worker_id") == bid["worker_id"] and bid.get("status") == "accepted":
         return Bid(**_clean(bid))
     if bid.get("status") != "pending":
@@ -798,6 +815,10 @@ async def remove_favorite(user_id: str, worker_id: str):
 async def create_report(payload: ReportIn):
     if payload.reporter_id == payload.reported_user_id:
         raise HTTPException(status_code=400, detail="Cannot report yourself")
+    if not payload.reason.strip() or len(payload.reason) > 1000:
+        raise HTTPException(400, "Enter a report reason (up to 1000 characters)")
+    if not await db.users.find_one({"id": payload.reported_user_id}):
+        raise HTTPException(404, "Account not found")
     report = Report(**payload.model_dump())
     await db.reports.insert_one(report.model_dump())
     return report
@@ -1118,6 +1139,7 @@ async def seed():
     return {"message": "seeded", "users": len(created), "posts": len(posts_data), "admin_phone": admin_phone}
 
 
+register_moderation(api_router, db)
 app.include_router(api_router)
 
 app.add_middleware(

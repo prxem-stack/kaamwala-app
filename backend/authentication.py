@@ -89,6 +89,8 @@ class Authentication:
         request.state.session_hash = digest(token)
         uid = user["id"]
         params, query, method = request.path_params, request.query_params, request.method
+        if user.get("suspended") and not (path == "/auth/logout" or path == f"/users/{uid}" and method in {"GET", "DELETE"}):
+            raise HTTPException(403, "Account restricted. Contact kaamwala.online@gmail.com. You can still delete your account.")
         admin_route = path.startswith("/admin/") or path.endswith(("/verify/approve", "/verify/reject"))
         if admin_route:
             if not user.get("is_admin") or query.get("admin_id") != uid:
@@ -97,7 +99,7 @@ class Authentication:
         if path == "/seed":
             raise HTTPException(403, "Demo seeding is disabled")
         target = params.get("user_id")
-        if target and (method != "GET" or path.endswith(("/posts", "/bids"))) and target != uid:
+        if target and (method != "GET" or path.endswith(("/posts", "/bids", "/blocks"))) and target != uid:
             raise HTTPException(403, "You can only access your own account")
         body = {}
         if method in {"POST", "PUT", "PATCH", "DELETE"} and request.headers.get("content-type", "").startswith("application/json") and await request.body():
@@ -122,6 +124,8 @@ class Authentication:
             post_id = body.get("post_id") if method == "POST" else query.get("post_id")
             if uid not in {a, b} or a == b:
                 raise HTTPException(403, "This conversation is private")
+            if await self.blocked(a, b):
+                raise HTTPException(403, "This conversation is blocked. Manage blocked accounts from your profile.")
             post = await self.db.posts.find_one({"id": post_id})
             if not post or post["user_id"] not in {a, b}:
                 raise HTTPException(403, "Conversation must include the job customer")
@@ -131,6 +135,16 @@ class Authentication:
                 raise HTTPException(403, "Worker account required")
             if post.get("status") != "active" and post.get("accepted_worker_id") != peer:
                 raise HTTPException(403, "Only the hired worker can access this job conversation")
+
+    async def blocked(self, a, b):
+        return bool(await self.db.blocks.find_one({"$or": [
+            {"user_id": a, "blocked_id": b}, {"user_id": b, "blocked_id": a}]}))
+
+    async def hidden_users(self, uid):
+        rows = await self.db.blocks.find({"$or": [{"user_id": uid}, {"blocked_id": uid}]}).to_list(None)
+        blocked = {r["blocked_id"] if r["user_id"] == uid else r["user_id"] for r in rows}
+        suspended = await self.db.users.find({"suspended": True}, {"id": 1}).to_list(None)
+        return list(blocked | {r["id"] for r in suspended})
 
     def public_user(self, doc, request):
         if self.mock or not doc:
@@ -173,6 +187,9 @@ class Authentication:
             return False
         if viewer["id"] == file["owner_id"] or viewer.get("is_admin"):
             return True
+        owner = await self.db.users.find_one({"id": file["owner_id"]})
+        if not owner or owner.get("suspended") or await self.blocked(viewer["id"], file["owner_id"]):
+            return False
         if file.get("purpose") == "verification":
             return False
         url = "/api/files/" + path

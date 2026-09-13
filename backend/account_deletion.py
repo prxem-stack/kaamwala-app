@@ -9,6 +9,7 @@ async def remove_account(db, uid, session=None):
     await db.bids.delete_many({"$or": [{"worker_id": uid}, {"post_id": {"$in": post_ids}}]}, **options)
     await db.reviews.delete_many({"$or": [{"from_user_id": uid}, {"to_user_id": uid}, {"post_id": {"$in": post_ids}}]}, **options)
     await db.reports.delete_many({"$or": [{"reporter_id": uid}, {"reported_user_id": uid}, {"post_id": {"$in": post_ids}}]}, **options)
+    await db.blocks.delete_many({"$or": [{"user_id": uid}, {"blocked_id": uid}]}, **options)
     await db.posts.delete_many({"user_id": uid}, **options)
     await db.posts.update_many({"accepted_worker_id": uid, "status": {"$in": ["in_progress", "work_started"]}},
         {"$set": {"status": "cancelled", "cancellation_reason": "Worker account deleted"}}, **options)

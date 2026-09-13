@@ -11,7 +11,7 @@ Location and photos
 You can enter a city manually. If you allow location access, we use your location to find nearby work and can attach it to jobs you post. Other workers see approximate job coordinates and your area; the hired worker can see the detailed job address. Photo access is used for images you select. Do not upload Aadhaar, financial information or other government identity documents. Optional skill certificates are accessible to your account and authorized administrators.
 
 What other people see
-Signed-in users can see profile names, skills, portfolio photos, reviews and active job details. Your phone is shown on a job when you select the call contact option. Messages and chat images are accessible to the conversation participants. Phone numbers are login identifiers and are not verified by SMS.
+Signed-in users can see profile names, skills, portfolio photos, reviews and active job details. Your phone is shown on a job when you select the call contact option. Messages and chat images are accessible to the conversation participants. Authorized support administrators can review relevant messages and images when investigating a report. Phone numbers are login identifiers and are not verified by SMS.
 
 Service providers
 Render hosts the service and MongoDB Atlas stores account data and images. These providers process data to operate the service. We do not sell personal data. This release does not serve ads or process in-app payments. We may disclose data when required by law or to address abuse and security incidents.
@@ -34,7 +34,7 @@ You must be at least 18 and provide accurate profile and job information. Keep y
 
 KaamWala helps customers and independent workers find each other. Agree on the work, price, schedule, materials and payment directly before work starts. A bid or profile badge is not a guarantee of identity, safety, skill or quality. Skill-certificate review is not government or police verification.
 
-Do not post illegal services, misleading claims, discriminatory content, harassment, threats, private information belonging to others or images you do not have permission to share. Use the Report option or contact support about abuse or disputes. We may restrict accounts or remove content that violates these rules.
+Do not post illegal services, misleading claims, discriminatory content, harassment, threats, private information belonging to others or images you do not have permission to share. Use Report / block from a job or chat to report abuse and block an account. Manage blocked accounts from Profile > Safety & blocked accounts. Contact support about disputes or an ongoing work agreement. We may restrict accounts or remove content that violates these rules.
 
 This release has no paid premium purchase or in-app payment service. Do not send money based only on a profile or an unconfirmed promise. You remain responsible for fulfilling the agreements you make with other users.
 

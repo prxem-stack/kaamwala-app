@@ -126,13 +126,7 @@ export default function WorkDetail() {
 
   const reportPeer = (reportedId: string) => {
     if (!user) return;
-    Alert.alert("Report user?", "Our support team will review this account.", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Report", style: "destructive", onPress: async () => {
-        try { await api.reportUser({ reporter_id: user.id, reported_user_id: reportedId, post_id: post.id, reason: "Safety or conduct concern" }); Alert.alert("Report received", "Support will review it."); }
-        catch (e: any) { Alert.alert("Error", e?.message || "Could not report"); }
-      } },
-    ]);
+    router.push(`/safety?peerId=${reportedId}&postId=${post.id}`);
   };
 
   const markComplete = () => {
@@ -196,6 +190,7 @@ export default function WorkDetail() {
             <Text style={styles.time}>{dayjs(post.created_at).format("DD MMM, HH:mm")}</Text>
           </View>
           <Text style={styles.who} testID="post-who">{post.user_name} needs help</Text>
+          {user && user.id !== post.user_id && <Pressable onPress={() => router.push(`/safety?peerId=${post.user_id}&postId=${post.id}`)}><Text style={{color: colors.brand, paddingVertical: 10}}>Report / block account</Text></Pressable>}
           <Text style={styles.desc}>{post.description}</Text>
 
           <View style={styles.divider} />

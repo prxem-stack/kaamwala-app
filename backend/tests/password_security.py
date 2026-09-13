@@ -24,7 +24,7 @@ class PasswordSecurity(unittest.TestCase):
         cls.server = subprocess.Popen([sys.executable, "-m", "uvicorn", "server:app", "--host", "127.0.0.1", "--port", str(port)],
             cwd=ROOT, env=dict(os.environ, APP_ENV="test", AUTH_MODE="password", USE_MOCK_DB="true", STORAGE_MODE="mongo", DB_NAME="password_qa"),
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        for _ in range(100):
+        for _ in range(600):
             try:
                 if requests.get(cls.base + "/health", timeout=1).ok:
                     break

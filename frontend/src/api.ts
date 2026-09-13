@@ -105,6 +105,11 @@ export const api = {
     req(`/users/${userId}/favorites/${workerId}`, { method: "DELETE" }),
   reportUser: (data: any) =>
     req("/reports", { method: "POST", body: JSON.stringify(data) }),
+  listBlocks: (id: string) => req(`/users/${id}/blocks`),
+  blockUser: (id: string, peer: string) => req(`/users/${id}/blocks/${peer}`, {method: "PUT"}),
+  unblockUser: (id: string, peer: string) => req(`/users/${id}/blocks/${peer}`, {method: "DELETE"}),
+  listReports: (id: string) => req(`/admin/reports?admin_id=${id}`),
+  reviewReport: (id: string, report: string, action: string, note: string) => req(`/admin/reports/${report}/decision?admin_id=${id}`, {method: "POST", body: JSON.stringify({action, note})}),
 };
 
 export function fileUrl(path: string) {
