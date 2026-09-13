@@ -1,3 +1,4 @@
+import { GlassBackdrop } from "@/src/components/Glass";
 import { useCallback, useState } from "react";
 import { View, Text, TextInput, Pressable, ScrollView, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -37,7 +38,7 @@ export default function Safety() {
     finally { setBusy(false); }
   };
   const button = {padding: 16, borderWidth: 1, borderColor: colors.brand, borderRadius: 16, marginVertical: 8} as const;
-  return <SafeAreaView style={{flex: 1, backgroundColor: colors.surface}}>
+  return <SafeAreaView style={{flex: 1, backgroundColor: colors.surface}}><GlassBackdrop />
     <ScrollView contentContainerStyle={{padding: 24, gap: 12}}>
       <Pressable onPress={() => router.back()}><Text style={{color: colors.brand}}>‹ Back</Text></Pressable>
       <Text style={{color: colors.onSurface, fontSize: 26, fontWeight: "800"}}>Safety & blocked accounts</Text>

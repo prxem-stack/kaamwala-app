@@ -1,7 +1,7 @@
 export const colors = {
   surface: "#0C1017",
-  surfaceSecondary: "#19212D",
-  surfaceTertiary: "#253342",
+  surfaceSecondary: "rgba(25, 45, 60, 0.68)",
+  surfaceTertiary: "rgba(48, 78, 94, 0.60)",
   onSurface: "#F2F6FC",
   onSurfaceMuted: "#ABB8C9",
   brand: "#B6FF3B",
@@ -11,8 +11,8 @@ export const colors = {
   success: "#63E6A5",
   warning: "#FFD166",
   error: "#FF7C8C",
-  border: "#43556C",
-  divider: "#2C394B",
+  border: "rgba(170, 218, 240, 0.28)",
+  divider: "rgba(170, 218, 240, 0.16)",
 };
 
 export const spacing = {
@@ -42,20 +42,20 @@ export const font = {
 export const shadow = {
   card: {
     borderWidth: 1,
-    borderColor: "#43556C",
-    borderTopColor: "#61738A",
-    borderBottomWidth: 3,
+    borderColor: "rgba(170, 218, 240, 0.28)",
+    borderTopColor: "rgba(220, 245, 255, 0.42)",
+    borderBottomWidth: 1,
     shadowColor: "#03060A",
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOpacity: 0.22,
+    shadowRadius: 18,
     elevation: 3,
   },
   fab: {
     shadowColor: "#B6FF3B",
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.35,
-    shadowRadius: 10,
+    shadowRadius: 18,
     elevation: 8,
   },
 };

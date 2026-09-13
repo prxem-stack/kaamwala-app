@@ -1,3 +1,4 @@
+import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
 import { PrivateImage } from "@/src/components/PrivateImage";
 import { useEffect, useState } from "react";
 import {
@@ -176,7 +177,7 @@ export default function Profile() {
   const isWorker = user.role === "worker";
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={["top"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }} edges={["top"]}><GlassBackdrop />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={{ paddingBottom: 140 }}>
           <LinearGradient colors={[colors.brand, colors.brandSecondary]} style={styles.cover}>
@@ -220,14 +221,14 @@ export default function Profile() {
             </View>}
           </View>
 
-          {isWorker && <Pressable testID="membership-options" onPress={() => router.push('/premium')} style={[styles.verifyCard, {borderColor: colors.brand}]}>
+          {isWorker && <Pressable testID="membership-options" onPress={() => router.push('/premium')} style={[styles.verifyCard, {borderColor: colors.brand}]}><GlassSurface />
             <Text style={styles.verifyTitle}>Membership plans</Text>
             <Text style={styles.verifySub}>₹99 monthly · ₹599 yearly</Text>
             <Text style={{color: colors.brand, marginTop: 10}}>View options · Coming soon →</Text>
           </Pressable>}
 
           {/* Verification card */}
-          {isWorker && <View style={styles.verifyCard}>
+          {isWorker && <View style={styles.verifyCard}><GlassSurface />
             <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: spacing.md }}>
               <View style={styles.verifyIcon}>
                 <Ionicons
@@ -456,7 +457,7 @@ const styles = StyleSheet.create({
   customerBadge: { backgroundColor: colors.brandTertiary },
   roleBadgeText: { fontSize: 10, fontWeight: "800", letterSpacing: 0.5 },
   statsRow: { flexDirection: "row", gap: 8, marginTop: spacing.lg },
-  statBox: { flex: 1, backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.md, alignItems: "center" },
+  statBox: { flex: 1, backgroundColor: "transparent", borderRadius: radius.md, padding: spacing.md, alignItems: "center" },
   statValue: { fontSize: 16, fontWeight: "800", color: colors.brand },
   statLabel: { fontSize: 10, color: colors.onSurfaceMuted, marginTop: 2 },
   availabilitySave: { backgroundColor: colors.brand, borderRadius: radius.md, paddingVertical: 12, alignItems: "center", marginTop: spacing.lg },
@@ -518,7 +519,7 @@ const styles = StyleSheet.create({
 
   label: { fontSize: 12, color: colors.onSurfaceMuted, marginTop: spacing.md, marginBottom: spacing.xs, fontWeight: "600" },
   input: {
-    backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
+    backgroundColor: "transparent", borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
     paddingHorizontal: spacing.md, paddingVertical: 12, fontSize: 14, color: colors.onSurface,
   },
   textArea: { minHeight: 70, textAlignVertical: "top" },
@@ -527,14 +528,14 @@ const styles = StyleSheet.create({
   chipsWrap: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: spacing.sm },
   chip: {
     paddingHorizontal: spacing.md, paddingVertical: 8, borderRadius: radius.pill,
-    borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface,
+    borderWidth: 1, borderColor: colors.border, backgroundColor: "transparent",
   },
   chipActive: { backgroundColor: colors.brand, borderColor: colors.brand },
   chipText: { fontSize: 12, color: colors.onSurface, textTransform: "capitalize", fontWeight: "600" },
   chipTextActive: { color: colors.onBrand },
 
   reviewCard: {
-    backgroundColor: colors.surface, borderRadius: radius.md,
+    backgroundColor: "transparent", borderRadius: radius.md,
     padding: spacing.md, marginTop: spacing.sm,
     borderWidth: 1, borderColor: colors.divider,
   },

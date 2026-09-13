@@ -1,3 +1,4 @@
+import { GlassBackdrop } from "@/src/components/Glass";
 import { PrivateImage } from "@/src/components/PrivateImage";
 import { useState } from "react";
 import {
@@ -75,7 +76,7 @@ export default function DetailsStep() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={["top", "bottom"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }} edges={["top", "bottom"]}><GlassBackdrop />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
         <View style={styles.header}>
           <Pressable testID="btn-back" onPress={() => router.back()} style={styles.back}>
@@ -225,7 +226,7 @@ const styles = StyleSheet.create({
   err: { color: colors.error, marginTop: spacing.md, fontSize: 13 },
   footer: {
     padding: spacing.xl,
-    backgroundColor: colors.surface,
+    backgroundColor: "transparent",
     borderTopWidth: 1,
     borderTopColor: colors.border,
   },

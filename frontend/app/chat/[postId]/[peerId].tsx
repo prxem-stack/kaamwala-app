@@ -1,3 +1,4 @@
+import { GlassBackdrop } from "@/src/components/Glass";
 import { PrivateImage } from "@/src/components/PrivateImage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -94,7 +95,7 @@ export default function Chat() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={["top", "bottom"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }} edges={["top", "bottom"]}><GlassBackdrop />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
         <View style={styles.header}>
           <Pressable testID="btn-back" onPress={() => router.back()} style={styles.back}>
@@ -188,11 +189,11 @@ const styles = StyleSheet.create({
   },
   chatInput: {
     flex: 1, minHeight: 42, maxHeight: 120,
-    backgroundColor: colors.surface, borderRadius: radius.pill,
+    backgroundColor: "transparent", borderRadius: radius.pill,
     paddingHorizontal: spacing.lg, paddingVertical: 10, fontSize: 14, color: colors.onSurface,
     borderWidth: 1, borderColor: colors.border,
   },
   sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center", ...shadow.fab },
-  photoBtn: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface },
+  photoBtn: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", backgroundColor: "transparent" },
   chatPhoto: { width: 210, height: 160, borderRadius: 12, marginBottom: 4 },
 });

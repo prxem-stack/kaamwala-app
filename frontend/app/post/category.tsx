@@ -1,3 +1,4 @@
+import { GlassBackdrop } from "@/src/components/Glass";
 import { useEffect, useState } from "react";
 import {
   View,
@@ -43,7 +44,7 @@ export default function CategoryStep() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={["top", "bottom"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }} edges={["top", "bottom"]}><GlassBackdrop />
       <View style={styles.header}>
         <Pressable testID="btn-back" onPress={() => router.back()} style={styles.back}>
           <Ionicons name="chevron-back" size={22} color={colors.onSurface} />
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
     borderColor: "transparent",
   },
   tileActive: { backgroundColor: colors.surfaceTertiary, borderColor: colors.brand },
-  tileImg: { width: "100%", aspectRatio: 1, borderRadius: radius.md, backgroundColor: colors.surface },
+  tileImg: { width: "100%", aspectRatio: 1, borderRadius: radius.md, backgroundColor: "transparent" },
   tileText: {
     marginTop: spacing.sm,
     marginBottom: spacing.xs,
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 0, right: 0, bottom: 0,
     padding: spacing.xl,
-    backgroundColor: colors.surface,
+    backgroundColor: "transparent",
     borderTopWidth: 1,
     borderTopColor: colors.border,
   },

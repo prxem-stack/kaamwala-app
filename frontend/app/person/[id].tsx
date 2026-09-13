@@ -1,3 +1,4 @@
+import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
 import { useEffect, useState } from 'react';
 import { View, Text, ScrollView, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,10 +24,10 @@ export default function PersonProfile() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [id]);
-  return <SafeAreaView style={s.screen}>
+  return <SafeAreaView style={s.screen}><GlassBackdrop />
     <Pressable onPress={() => router.back()} accessibilityRole="button"><Text style={s.link}>‹ Back</Text></Pressable>
     {loading ? <ActivityIndicator color={colors.brand}/> : error ? <Text style={s.text}>{error}</Text> : person && <ScrollView contentContainerStyle={{gap: 18, paddingBottom: 30}}>
-      <View style={s.card}>
+      <View style={s.card}><GlassSurface />
         <Text style={s.title}>{person.name}</Text>
         <Text style={s.muted}>{person.role === 'worker' ? 'Worker' : 'Customer'}{person.city ? ` · ${person.city}` : ''}</Text>
         <Text style={s.rating}>{person.reviews_count ? `★ ${Number(person.rating).toFixed(1)} · ${person.reviews_count} reviews` : 'No ratings yet'}</Text>
@@ -37,7 +38,7 @@ export default function PersonProfile() {
       </View>
       <Text style={s.title}>Ratings & reviews</Text>
       {!reviews.length && <Text style={s.muted}>Reviews appear after completed work.</Text>}
-      {reviews.map(review => <View key={review.id} style={s.card}>
+      {reviews.map(review => <View key={review.id} style={s.card}><GlassSurface />
         <Text style={s.rating}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</Text>
         <Text style={s.text}>{review.from_name}</Text>
         {!!review.comment && <Text style={s.text}>{review.comment}</Text>}
@@ -47,7 +48,7 @@ export default function PersonProfile() {
   </SafeAreaView>;
 }
 const s = StyleSheet.create({
-  screen: {flex: 1, backgroundColor: colors.surface, padding: 20, gap: 16},
+  screen: {flex: 1, backgroundColor: "transparent", padding: 20, gap: 16},
   card: {backgroundColor: colors.surfaceSecondary, borderRadius: radius.lg, padding: 20, gap: 12, ...shadow.card},
   title: {fontSize: 23, fontWeight: '800', color: colors.onSurface},
   text: {fontSize: 16, color: colors.onSurface, lineHeight: 24},

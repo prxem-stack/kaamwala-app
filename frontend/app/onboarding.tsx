@@ -1,3 +1,4 @@
+import { GlassBackdrop } from "@/src/components/Glass";
 import { useState } from "react";
 import {
   View,
@@ -50,11 +51,11 @@ export default function Onboarding() {
     }
   };
 
-  if (recoveryCode) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface, padding: spacing.xl }}><Text style={styles.appName}>Recovery code save karein</Text><Text style={[styles.tagline, { marginVertical: 24 }]}>Password bhoolne par yeh code se account wapas milega. Isse safe jagah likh lein aur kisi ko share na karein. Yeh code dobara nahi dikhega.</Text><Text selectable style={[styles.input, { color: colors.brand }]} testID="recovery-code">{recoveryCode}</Text><Pressable style={[styles.cta, { marginTop: 24 }]} onPress={() => { setRecoveryCode(undefined); router.replace("/(tabs)"); }}><Text style={styles.ctaText}>Code save kar liya · Continue</Text></Pressable></SafeAreaView>;
+  if (recoveryCode) return <SafeAreaView style={{ flex: 1, backgroundColor: "transparent", padding: spacing.xl }}><GlassBackdrop /><Text style={styles.appName}>Recovery code save karein</Text><Text style={[styles.tagline, { marginVertical: 24 }]}>Password bhoolne par yeh code se account wapas milega. Isse safe jagah likh lein aur kisi ko share na karein. Yeh code dobara nahi dikhega.</Text><Text selectable style={[styles.input, { color: colors.brand }]} testID="recovery-code">{recoveryCode}</Text><Pressable style={[styles.cta, { marginTop: 24 }]} onPress={() => { setRecoveryCode(undefined); router.replace("/(tabs)"); }}><Text style={styles.ctaText}>Code save kar liya · Continue</Text></Pressable></SafeAreaView>;
 
   return (
     <LinearGradient colors={[colors.surfaceSecondary, colors.surface]} style={{ flex: 1 }}>
-      <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
+      <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}><GlassBackdrop />
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : "height"}
           style={{ flex: 1 }}
@@ -180,7 +181,7 @@ const styles = StyleSheet.create({
   roleTitle: { fontSize: 17, fontWeight: "800", color: colors.onSurface },
   roleHint: { fontSize: 12, color: colors.onSurfaceMuted, marginTop: 3, marginBottom: spacing.md },
   roleRow: { flexDirection: "row", gap: spacing.sm, marginBottom: spacing.xl },
-  roleCard: { flex: 1, minHeight: 138, padding: spacing.md, borderRadius: radius.md, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface, position: "relative" },
+  roleCard: { flex: 1, minHeight: 138, padding: spacing.md, borderRadius: radius.md, borderWidth: 1.5, borderColor: colors.border, backgroundColor: "transparent", position: "relative" },
   roleCardActive: { borderColor: colors.brand, backgroundColor: colors.brandTertiary },
   roleIcon: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", backgroundColor: colors.surfaceTertiary, marginBottom: spacing.sm },
   roleIconActive: { backgroundColor: colors.brand },
@@ -195,7 +196,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   input: {
-    backgroundColor: colors.surface,
+    backgroundColor: "transparent",
     borderRadius: radius.md,
     paddingHorizontal: spacing.lg,
     paddingVertical: 14,
@@ -206,7 +207,7 @@ const styles = StyleSheet.create({
   },
   phoneRow: { flexDirection: "row", alignItems: "center" },
   phonePrefix: {
-    backgroundColor: colors.surface,
+    backgroundColor: "transparent",
     borderRadius: radius.md,
     paddingHorizontal: spacing.lg,
     paddingVertical: 14,

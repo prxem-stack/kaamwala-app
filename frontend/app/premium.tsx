@@ -1,3 +1,4 @@
+import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
 import { useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,13 +12,13 @@ const plans = [
 export default function Premium() {
   const router = useRouter();
   const [selected, setSelected] = useState('yearly');
-  return <SafeAreaView style={styles.screen}>
+  return <SafeAreaView style={styles.screen}><GlassBackdrop />
     <Pressable accessibilityRole="button" onPress={() => router.back()}><Text style={styles.back}>‹ Back</Text></Pressable>
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.eyebrow}>KAAMWALA MEMBERSHIP</Text>
       <Text style={styles.title}>Choose your plan</Text>
       <Text style={styles.description}>Worker membership plans. Coming soon.</Text>
-      {plans.map(plan => <Pressable key={plan.id} accessibilityRole="radio" accessibilityState={{checked: selected === plan.id}} accessibilityLabel={`${plan.name}, ${plan.price} ${plan.period}`} onPress={() => setSelected(plan.id)} style={[styles.card, selected === plan.id && styles.selected]}>
+      {plans.map(plan => <Pressable key={plan.id} accessibilityRole="radio" accessibilityState={{checked: selected === plan.id}} accessibilityLabel={`${plan.name}, ${plan.price} ${plan.period}`} onPress={() => setSelected(plan.id)} style={[styles.card, selected === plan.id && styles.selected]}><GlassSurface />
         <View style={styles.row}><Text style={styles.name}>{plan.name}</Text><Text style={styles.check}>{selected === plan.id ? '●' : '○'}</Text></View>
         <Text style={styles.price}>{plan.price}<Text style={styles.period}> {plan.period}</Text></Text>
         <Text style={styles.description}>{plan.detail}</Text>

@@ -1,3 +1,4 @@
+import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
 import { useCallback, useEffect, useState } from "react";
 import {
   View,
@@ -58,17 +59,17 @@ export default function MyWork() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={["top"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }} edges={["top"]}><GlassBackdrop />
       <View style={styles.header}>
         <Text style={styles.title}>{isWorker ? "My Bids & Jobs" : "My Work Requests"}</Text>
         <Text style={styles.headerSub}>{isWorker ? "Track bids and accepted work" : "Manage jobs you have posted"}</Text>
       </View>
 
       <View style={styles.tabs}>
-        {!isWorker && <Pressable testID="tab-my-posts" onPress={() => setTab("posts")} style={[styles.tab, tab === "posts" && styles.tabActive]}>
+        {!isWorker && <Pressable testID="tab-my-posts" onPress={() => setTab("posts")} style={[styles.tab, tab === "posts" && styles.tabActive]}><GlassSurface />
           <Text style={[styles.tabText, tab === "posts" && styles.tabTextActive]}>My Work Posts</Text>
         </Pressable>}
-        {isWorker && <Pressable testID="tab-my-bids" onPress={() => setTab("bids")} style={[styles.tab, tab === "bids" && styles.tabActive]}>
+        {isWorker && <Pressable testID="tab-my-bids" onPress={() => setTab("bids")} style={[styles.tab, tab === "bids" && styles.tabActive]}><GlassSurface />
           <Text style={[styles.tabText, tab === "bids" && styles.tabTextActive]}>My Bids</Text>
         </Pressable>}
       </View>
@@ -90,7 +91,7 @@ export default function MyWork() {
                 testID={`my-post-${p.id}`}
                 onPress={() => router.push(`/work/${p.id}`)}
                 style={styles.card}
-              >
+              ><GlassSurface />
                 <View style={styles.rowBetween}>
                   <Text style={styles.postCat}>{p.category_name}</Text>
                   <Text style={styles.time}>{dayjs(p.created_at).fromNow()}</Text>
@@ -124,7 +125,7 @@ export default function MyWork() {
               testID={`my-bid-${b.id}`}
               onPress={() => router.push(`/work/${b.post_id}`)}
               style={styles.card}
-            >
+            ><GlassSurface />
               <View style={styles.rowBetween}>
                 <Text style={styles.postCat}>Bid ₹{b.amount}</Text>
                 <Text style={styles.time}>{dayjs(b.created_at).fromNow()}</Text>

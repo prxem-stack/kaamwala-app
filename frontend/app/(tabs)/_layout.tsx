@@ -1,3 +1,4 @@
+import { GlassSurface } from "@/src/components/Glass";
 import { Redirect, Tabs } from "expo-router";
 import { View, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -14,16 +15,22 @@ export default function TabsLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
+          sceneStyle: {backgroundColor: colors.surface},
+          tabBarBackground: () => <GlassSurface />,
           tabBarActiveTintColor: colors.brand,
           tabBarInactiveTintColor: colors.onSurfaceMuted,
           tabBarLabelStyle: { fontSize: 11, fontWeight: "600" },
           tabBarStyle: {
     ...shadow.card,
-            backgroundColor: colors.surfaceSecondary,
-            borderTopWidth: 0,
-            height: Platform.OS === "ios" ? 84 : 68,
+            backgroundColor: "rgba(25,45,60,0.65)",
+            position: "absolute",
+            left: 14, right: 14, bottom: Platform.OS === "ios" ? 14 : 10,
+            borderRadius: 28,
+            overflow: "hidden",
+            borderTopWidth: 1,
+            height: Platform.OS === "ios" ? 76 : 66,
             paddingTop: 6,
-            paddingBottom: Platform.OS === "ios" ? 24 : 10,
+            paddingBottom: Platform.OS === "ios" ? 16 : 10,
           },
         }}
       >

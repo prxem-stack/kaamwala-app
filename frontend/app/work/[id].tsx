@@ -1,3 +1,4 @@
+import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
 import { PrivateImage } from "@/src/components/PrivateImage";
 import { useCallback, useState } from "react";
 import {
@@ -55,7 +56,7 @@ export default function WorkDetail() {
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  if (loadError) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface, padding: spacing.xl }}><Text style={{ color: colors.error }}>{loadError}</Text><Pressable onPress={load}><Text style={{ color: colors.brand, paddingVertical: 20 }}>Retry</Text></Pressable><Pressable onPress={() => router.back()}><Text style={{ color: colors.onSurface }}>Go back</Text></Pressable></SafeAreaView>;
+  if (loadError) return <SafeAreaView style={{ flex: 1, backgroundColor: "transparent", padding: spacing.xl }}><GlassBackdrop /><Text style={{ color: colors.error }}>{loadError}</Text><Pressable onPress={load}><Text style={{ color: colors.brand, paddingVertical: 20 }}>Retry</Text></Pressable><Pressable onPress={() => router.back()}><Text style={{ color: colors.onSurface }}>Go back</Text></Pressable></SafeAreaView>;
 
   const isOwner = post && user && post.user_id === user.id;
   const alreadyBid = bids.some((b) => b.worker_id === user?.id);
@@ -167,14 +168,14 @@ export default function WorkDetail() {
 
   if (loading || !post) {
     return (
-      <SafeAreaView style={styles.center}>
+      <SafeAreaView style={styles.center}><GlassBackdrop />
         <ActivityIndicator color={colors.brand} />
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={["top", "bottom"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }} edges={["top", "bottom"]}><GlassBackdrop />
       <View style={styles.header}>
         <Pressable testID="btn-back" onPress={() => router.back()} style={styles.back}>
           <Ionicons name="chevron-back" size={22} color={colors.onSurface} />
@@ -184,7 +185,7 @@ export default function WorkDetail() {
       </View>
 
       <ScrollView contentContainerStyle={{ padding: spacing.xl, paddingBottom: 120 }}>
-        <View style={styles.card}>
+        <View style={styles.card}><GlassSurface />
           <View style={styles.rowBetween}>
             <View style={styles.chip}><Text style={styles.chipText}>{post.category_name}</Text></View>
             <Text style={styles.time}>{dayjs(post.created_at).format("DD MMM, HH:mm")}</Text>
@@ -224,7 +225,7 @@ export default function WorkDetail() {
           </View>
         ) : (
           visibleBids.map((b) => (
-            <View key={b.id} style={styles.bidCard} testID={`bid-${b.id}`}>
+            <View key={b.id} style={styles.bidCard} testID={`bid-${b.id}`}><GlassSurface />
               <View style={styles.rowBetween}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
                   <View style={styles.avatarSm}><Text style={styles.avatarText}>{b.worker_name[0]}</Text></View>
@@ -444,7 +445,7 @@ function Row({ icon, text }: { icon: any; text: string }) {
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
+  center: { flex: 1, backgroundColor: "transparent", alignItems: "center", justifyContent: "center" },
   header: {
     paddingHorizontal: spacing.xl, paddingVertical: spacing.md,
     flexDirection: "row", justifyContent: "space-between", alignItems: "center",
@@ -512,6 +513,6 @@ const styles = StyleSheet.create({
   modalHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: "center", marginBottom: spacing.md },
   modalTitle: { fontSize: 18, fontWeight: "800", color: colors.onSurface, marginBottom: spacing.md },
   label: { fontSize: 13, fontWeight: "600", color: colors.onSurface, marginTop: spacing.md, marginBottom: spacing.xs },
-  input: { backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: 12, fontSize: 14, color: colors.onSurface },
+  input: { backgroundColor: "transparent", borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: 12, fontSize: 14, color: colors.onSurface },
   workPhoto: { width: 180, height: 130, borderRadius: radius.md, backgroundColor: colors.border },
 });

@@ -1,3 +1,4 @@
+import { GlassSurface, GlassBackdrop } from "@/src/components/Glass";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   View,
@@ -214,7 +215,7 @@ export default function Home() {
     : POPULAR_CITIES;
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={["top"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }} edges={["top"]}><GlassBackdrop />
       <View style={styles.topBar}>
         <View>
           <Text style={styles.hi}>Namaste 👋</Text>
@@ -239,7 +240,7 @@ export default function Home() {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.brand} />}
       >
-        <View style={[styles.roleSummary, isWorker ? styles.workerSummary : styles.customerSummary]} testID="role-dashboard-summary">
+        <View style={[styles.roleSummary, isWorker ? styles.workerSummary : styles.customerSummary]} testID="role-dashboard-summary"><GlassSurface />
           <View style={styles.summaryIcon}><Ionicons name={isWorker ? "notifications" : "briefcase"} size={20} color={colors.brand} /></View>
           <View style={{ flex: 1 }}>
             <Text style={styles.summaryTitle}>{isWorker ? `${posts.length} work opportunities` : `${posts.length} active requests`}</Text>
@@ -250,7 +251,7 @@ export default function Home() {
         <Pressable onPress={() => router.push('/services')} style={{margin:20, padding:18, borderRadius:16, backgroundColor:colors.brand}}>
           <Text style={{color:colors.onBrand,fontWeight:'800',fontSize:17}}>{isWorker ? '＋ Apni service post karein' : 'Worker services dekhein →'}</Text>
         </Pressable>
-        <View style={styles.heroWrap}>
+        <View style={styles.heroWrap}><GlassSurface />
           <LinearGradient colors={[colors.surfaceTertiary, colors.surfaceSecondary]} style={StyleSheet.absoluteFillObject} />
           <View style={styles.heroContent}>
             <Text style={styles.heroTitle}>{isWorker ? "Apne paas ka kaam,\nseedha aapke haath." : "Kya kaam\nkarwana hai?"}</Text>
@@ -288,7 +289,7 @@ export default function Home() {
               testID={`post-card-${p.id}`}
               onPress={() => router.push(`/work/${p.id}`)}
               style={({ pressed }) => [styles.card, pressed && { opacity: 0.9 }]}
-            >
+            ><GlassSurface />
               <View style={{ flex: 1 }}>
                 <View style={styles.cardHeader}>
                   <View style={styles.avatar}>
@@ -412,7 +413,7 @@ const styles = StyleSheet.create({
   citySheetTitle: { fontSize: 18, fontWeight: "800", color: colors.onSurface, marginBottom: spacing.md },
   searchRow: {
     flexDirection: "row", alignItems: "center", gap: 8,
-    backgroundColor: colors.surface,
+    backgroundColor: "transparent",
     borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
     paddingHorizontal: spacing.md, paddingVertical: 4,
   },

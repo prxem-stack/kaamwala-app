@@ -1,3 +1,4 @@
+import { GlassBackdrop } from "@/src/components/Glass";
 import { useState } from "react";
 import { Text, TextInput, Pressable, ActivityIndicator, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -22,7 +23,7 @@ export default function DeleteAccount() {
     finally { setBusy(false); }
   };
   const input = {color: colors.onSurface, backgroundColor: colors.surfaceSecondary, padding: 16, borderRadius: radius.md, marginVertical: 12};
-  return <SafeAreaView style={{flex: 1, backgroundColor: colors.surface}}><ScrollView contentContainerStyle={{padding: spacing.xl, gap: 14}} keyboardShouldPersistTaps="handled">
+  return <SafeAreaView style={{flex: 1, backgroundColor: colors.surface}}><GlassBackdrop /><ScrollView contentContainerStyle={{padding: spacing.xl, gap: 14}} keyboardShouldPersistTaps="handled">
     <Pressable onPress={() => router.back()} disabled={busy}><Text style={{color: colors.brand}}>‹ Back</Text></Pressable>
     <Text style={{color: colors.onSurface, fontSize: 28, fontWeight: "800"}}>Delete account</Text>
     <Text style={{color: colors.onSurfaceMuted, lineHeight: 24}}>Yeh permanent hai. Aapki profile, photos, jobs, bids, messages aur reviews delete honge. Ongoing job assignment cancel ho sakta hai. Account wapas nahi milega.</Text>
