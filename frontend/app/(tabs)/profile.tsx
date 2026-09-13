@@ -220,6 +220,12 @@ export default function Profile() {
             </View>}
           </View>
 
+          {isWorker && <Pressable testID="membership-options" onPress={() => router.push('/premium')} style={[styles.verifyCard, {borderColor: colors.brand}]}>
+            <Text style={styles.verifyTitle}>Membership plans</Text>
+            <Text style={styles.verifySub}>₹99 monthly · ₹599 yearly</Text>
+            <Text style={{color: colors.brand, marginTop: 10}}>View options · Coming soon →</Text>
+          </Pressable>}
+
           {/* Verification card */}
           {isWorker && <View style={styles.verifyCard}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: spacing.md }}>

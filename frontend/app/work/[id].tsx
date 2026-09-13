@@ -190,6 +190,7 @@ export default function WorkDetail() {
             <Text style={styles.time}>{dayjs(post.created_at).format("DD MMM, HH:mm")}</Text>
           </View>
           <Text style={styles.who} testID="post-who">{post.user_name} needs help</Text>
+          <Pressable onPress={() => router.push(`/person/${post.user_id}?postId=${post.id}`)}><Text style={{color: colors.brand, paddingVertical: 10}}>View customer profile & ratings</Text></Pressable>
           {user && user.id !== post.user_id && <Pressable onPress={() => router.push(`/safety?peerId=${post.user_id}&postId=${post.id}`)}><Text style={{color: colors.brand, paddingVertical: 10}}>Report / block account</Text></Pressable>}
           <Text style={styles.desc}>{post.description}</Text>
 
