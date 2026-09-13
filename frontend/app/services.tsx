@@ -39,7 +39,7 @@ export default function Services() {
  <ScrollView horizontal>{p.photos.map((url:string)=><PrivateImage key={url} uri={url} style={{width:160,height:120,marginRight:10,borderRadius:12}}/>)}</ScrollView>
  <Pressable onPress={()=>router.push(`/person/${p.user_id}`)}><Text style={s.link}>View profile & reviews →</Text></Pressable>
  {worker?<Pressable disabled={busy} onPress={()=>remove(p.id)}><Text style={{color:colors.error}}>Remove service post</Text></Pressable>:<Pressable onPress={()=>router.push(`/safety?peerId=${p.user_id}`)}><Text style={s.muted}>Report / block worker</Text></Pressable>}
- </View>{!worker && index===4 && <AdBanner />}</Fragment>)}</>}
+ </View>{!worker && index===Math.min(4,rows.length-1) && <AdBanner />}</Fragment>)}</>}
  </ScrollView></SafeAreaView>;
 }
 const s=StyleSheet.create({screen:{flex:1,backgroundColor:"transparent"},content:{padding:20,paddingBottom:50,gap:18},title:{fontSize:24,fontWeight:'800',color:colors.onSurface},text:{fontSize:16,color:colors.onSurface,lineHeight:24},muted:{fontSize:14,color:colors.onSurfaceMuted,lineHeight:22},link:{color:colors.brand,fontSize:16,paddingVertical:7},button:{padding:17,borderRadius:radius.md,backgroundColor:colors.brand},buttonText:{color:colors.onBrand,fontWeight:'800',textAlign:'center'},card:{padding:20,gap:12,borderRadius:radius.lg,backgroundColor:colors.surfaceSecondary,...shadow.card},input:{padding:14,color:colors.onSurface,backgroundColor:colors.surfaceSecondary,borderColor:colors.border,borderWidth:1,borderRadius:radius.md},wrap:{flexDirection:'row',flexWrap:'wrap',gap:10},chip:{padding:12,borderWidth:1,borderColor:colors.border,borderRadius:radius.md}});

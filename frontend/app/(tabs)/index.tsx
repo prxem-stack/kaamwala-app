@@ -266,6 +266,7 @@ export default function Home() {
           <Text style={styles.stripTitle}>{isWorker ? "Apni skill ka kaam chunein" : "Kis service ki zaroorat hai?"}</Text>
           <View style={styles.categoryGrid}>{(isWorker ? tabItems : categories).map(item => <View key={item.id} style={styles.categoryCell}>{renderTab({ item })}</View>)}</View>
         </View>
+        {!loading && !loadError && categories.length > 0 && <View style={{marginHorizontal:20}}><AdBanner /></View>}
         {loadError ? <View style={styles.empty} testID="home-load-error"><Text style={styles.emptyText}>{loadError}</Text><Pressable onPress={load}><Text style={{ color: colors.brand }}>Dobara try karein</Text></Pressable></View> : null}
 
         <Text style={styles.sectionTitle}>
@@ -284,7 +285,7 @@ export default function Home() {
             </Text>
           </View>
         ) : (
-          posts.map((p, index) => (
+          posts.map((p) => (
             <Fragment key={p.id}>
             <Pressable
               key={p.id}
@@ -329,7 +330,6 @@ export default function Home() {
                 contentFit="cover"
               />
             </Pressable>
-            {isWorker && index === 4 && <AdBanner />}
             </Fragment>
           ))
         )}

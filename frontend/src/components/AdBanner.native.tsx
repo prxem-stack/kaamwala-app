@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { NativeAd, NativeAdView, NativeAsset, NativeAssetType, NativeMediaView, NativeMediaAspectRatio } from 'react-native-google-mobile-ads';
-import { prepareAds } from '../ads.native';
+import { prepareAds, logAdStatus } from '../ads.native';
 import { colors } from '../theme';
 
 // KaamWala-owned production units. No test-unit fallback in shipped builds.
@@ -17,13 +17,14 @@ export function AdBanner() {
     void (async () => {
       if (!await prepareAds() || cancelled) return;
       try {
+        logAdStatus("requesting-native");
         loaded = await NativeAd.createForAdRequest(UNIT, {
           requestNonPersonalizedAdsOnly: true,
           aspectRatio: NativeMediaAspectRatio.LANDSCAPE,
           startVideoMuted: true,
         });
-        if (cancelled) loaded.destroy(); else setAd(loaded);
-      } catch { /* No fill/offline: collapse the slot without interrupting discovery. */ }
+        if (cancelled) loaded.destroy(); else { logAdStatus("native-loaded"); setAd(loaded); }
+      } catch (error) { logAdStatus("native-load-error", error); }
     })();
     return () => { cancelled = true; loaded?.destroy(); setAd(null); };
   }, [focused]);
