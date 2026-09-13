@@ -247,6 +247,9 @@ export default function Home() {
           </View>
           <Ionicons name="chevron-forward" size={18} color={colors.brand} />
         </View>
+        <Pressable onPress={() => router.push('/services')} style={{margin:20, padding:18, borderRadius:16, backgroundColor:colors.brand}}>
+          <Text style={{color:colors.onBrand,fontWeight:'800',fontSize:17}}>{isWorker ? '＋ Apni service post karein' : 'Worker services dekhein →'}</Text>
+        </Pressable>
         <View style={styles.heroWrap}>
           <LinearGradient colors={[colors.surfaceTertiary, colors.surfaceSecondary]} style={StyleSheet.absoluteFillObject} />
           <View style={styles.heroContent}>

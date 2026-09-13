@@ -9,6 +9,7 @@ from pymongo.errors import DuplicateKeyError
 from authentication import Authentication, digest, hash_password, verify_password, password_work
 from account_deletion import remove_account
 from moderation import register_moderation
+from service_listings import register_services
 import secrets
 import os
 import logging
@@ -1154,6 +1155,7 @@ async def seed():
 
 
 register_moderation(api_router, db)
+register_services(api_router, db, authentication, CATEGORIES)
 app.include_router(api_router)
 
 app.add_middleware(

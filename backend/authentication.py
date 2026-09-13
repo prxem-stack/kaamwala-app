@@ -197,4 +197,6 @@ class Authentication:
             return True
         if await self.db.posts.find_one({"photos": url, "$or": [{"status": "active"}, {"user_id": viewer["id"]}, {"accepted_worker_id": viewer["id"]}]}):
             return True
+        if await self.db.service_listings.find_one({"photos": url, "user_id": file["owner_id"]}):
+            return True
         return bool(await self.db.messages.find_one({"image_url": url, "$or": [{"from_user_id": viewer["id"]}, {"to_user_id": viewer["id"]}]}))
