@@ -8,7 +8,7 @@ Support: kaamwala.online@gmail.com
 
 Python 3.12.14, root directory `backend`. Install `requirements-production.txt` and start `uvicorn server:app --host 0.0.0.0 --port $PORT`.
 
-Set APP_ENV=production, AUTH_MODE=password, USE_MOCK_DB=false, STORAGE_MODE=mongo, DB_NAME=kaamwala and MONGO_URL in the hosting dashboard. MONGO_URL is a secret and must never be committed. Use a MongoDB user restricted to readWrite in kaamwala and allow only the hosting outbound network. Health check: /api/health.
+Set APP_ENV=production, AUTH_MODE=password, USE_MOCK_DB=false, STORAGE_MODE=mongo, DB_NAME=kaamwala and MONGO_HOST, MONGO_USERNAME, MONGO_PASSWORD in the hosting dashboard. Alternatively, set MONGO_URL. Passwords and connection secrets must never be committed. Password characters are URL-encoded by the server. Use a MongoDB user restricted to readWrite in kaamwala and allow only the hosting outbound network. Health check: /api/health.
 
 Privacy, terms and deletion pages: /privacy, /terms, /delete-account. Phone identifiers are not SMS verified. Payments, premium purchases and ads are disabled in this release candidate.
 

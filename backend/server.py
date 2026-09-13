@@ -15,6 +15,7 @@ import re
 import requests
 import mimetypes
 from pathlib import Path
+from urllib.parse import quote_plus
 from pydantic import BaseModel, Field
 from typing import Any, List, Optional
 import uuid
@@ -40,8 +41,14 @@ if USE_MOCK_DB:
     client = AsyncMongoMockClient()
 else:
     mongo_url = os.environ.get("MONGO_URL")
+    if not mongo_url and os.environ.get("MONGO_PASSWORD"):
+        host = os.environ.get("MONGO_HOST", "")
+        username = os.environ.get("MONGO_USERNAME", "")
+        if not re.fullmatch(r"[a-zA-Z0-9.-]+\.mongodb\.net", host) or not username:
+            raise RuntimeError("Configure a valid Atlas MONGO_HOST and MONGO_USERNAME")
+        mongo_url = f"mongodb+srv://{quote_plus(username)}:{quote_plus(os.environ['MONGO_PASSWORD'])}@{host}/?retryWrites=true&w=majority&appName=KaamWala"
     if not mongo_url:
-        raise RuntimeError("MONGO_URL is required unless USE_MOCK_DB=true")
+        raise RuntimeError("Configure MONGO_PASSWORD with MONGO_HOST and MONGO_USERNAME, or provide MONGO_URL")
     client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ.get("DB_NAME", "kaamwala")]
 authentication = Authentication(db, mock=AUTH_MODE == "mock")
