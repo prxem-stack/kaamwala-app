@@ -407,7 +407,6 @@ export default function Profile() {
 
           <Pressable onPress={() => router.push("/legal?type=privacy")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Privacy Policy</Text></Pressable>
           <Pressable onPress={() => router.push("/safety")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Safety & blocked accounts</Text></Pressable>
-          {user.is_admin && <Pressable onPress={() => router.push("/admin/reports")} style={styles.adminBtn}><Text style={styles.adminText}>Admin: Review reports</Text></Pressable>}
           <Pressable onPress={() => router.push("/legal?type=terms")} style={styles.logoutBtn}><Text style={{color: colors.brand}}>Terms & Support</Text></Pressable>
           <Pressable onPress={() => router.push("/delete-account")} style={styles.logoutBtn}><Text style={{color: colors.error}}>Delete account</Text></Pressable>
           <Pressable testID="btn-logout" onPress={onLogout} style={styles.logoutBtn}>
@@ -415,17 +414,7 @@ export default function Profile() {
             <Text style={styles.logoutText}>Logout</Text>
           </Pressable>
 
-          {user.is_admin && (
-            <Pressable
-              testID="btn-admin-panel"
-              onPress={() => router.push("/admin/verifications")}
-              style={styles.adminBtn}
-            >
-              <Ionicons name="shield-checkmark-outline" size={18} color={colors.brand} />
-              <Text style={styles.adminText}>Admin: Review Verifications</Text>
-              <Ionicons name="chevron-forward" size={16} color={colors.brand} />
-            </Pressable>
-          )}
+
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

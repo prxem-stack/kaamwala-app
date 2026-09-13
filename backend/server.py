@@ -2,7 +2,7 @@ from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Respons
 from fastapi.concurrency import run_in_threadpool
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo.errors import DuplicateKeyError
@@ -127,6 +127,20 @@ def get_object(path: str):
 
 app = FastAPI(title="KaamWala API")
 app.mount("/legal-assets", StaticFiles(directory=ROOT_DIR / "public"), name="legal-assets")
+app.mount("/admin-assets", StaticFiles(directory=ROOT_DIR / "public" / "admin"), name="admin-assets")
+
+
+@app.get("/", include_in_schema=False)
+async def admin_home():
+    return RedirectResponse("/admin")
+
+
+@app.get("/admin", include_in_schema=False)
+async def admin_website():
+    return FileResponse(ROOT_DIR / "public" / "admin" / "index.html", headers={
+        "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'",
+        "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"})
 
 
 @app.get("/privacy", include_in_schema=False)
