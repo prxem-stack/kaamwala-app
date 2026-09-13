@@ -100,7 +100,7 @@ class Authentication:
         if target and (method != "GET" or path.endswith(("/posts", "/bids"))) and target != uid:
             raise HTTPException(403, "You can only access your own account")
         body = {}
-        if request.headers.get("content-type", "").startswith("application/json"):
+        if method in {"POST", "PUT", "PATCH", "DELETE"} and request.headers.get("content-type", "").startswith("application/json") and await request.body():
             try:
                 body = await request.json()
             except ValueError:

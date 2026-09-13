@@ -1,0 +1,63 @@
+import { Redirect, Tabs } from "expo-router";
+import { View, Platform } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { colors, shadow } from "@/src/theme";
+import { useAuth } from "@/src/auth";
+
+export default function TabsLayout() {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  if (!user) return <Redirect href="/onboarding" />;
+  const isWorker = user?.role === "worker";
+  return (
+    <View style={{ flex: 1 }}>
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          tabBarActiveTintColor: colors.brand,
+          tabBarInactiveTintColor: colors.onSurfaceMuted,
+          tabBarLabelStyle: { fontSize: 11, fontWeight: "600" },
+          tabBarStyle: {
+    ...shadow.card,
+            backgroundColor: colors.surfaceSecondary,
+            borderTopWidth: 0,
+            height: Platform.OS === "ios" ? 84 : 68,
+            paddingTop: 6,
+            paddingBottom: Platform.OS === "ios" ? 24 : 10,
+          },
+        }}
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: isWorker ? "Find Work" : "Home",
+            tabBarIcon: ({ color, focused }) => (
+              <Ionicons name={focused ? "home" : "home-outline"} color={color} size={22} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="my-work"
+          options={{
+            title: isWorker ? "My Bids" : "My Requests",
+            tabBarIcon: ({ color, focused }) => (
+              <Ionicons name={focused ? "briefcase" : "briefcase-outline"} color={color} size={22} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="profile"
+          options={{
+            title: "Profile",
+            tabBarIcon: ({ color, focused }) => (
+              <Ionicons name={focused ? "person" : "person-outline"} color={color} size={22} />
+            ),
+          }}
+        />
+      </Tabs>
+
+
+    </View>
+  );
+}
+

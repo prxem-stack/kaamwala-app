@@ -85,6 +85,13 @@ class PasswordSecurity(unittest.TestCase):
         self.call("GET", "/posts", status=401)
         self.call("GET", "/users/" + self.accounts[0]["user"]["id"], status=401)
 
+    def test_mobile_client_json_headers_on_bodyless_requests(self):
+        headers = {"Authorization": "Bearer " + self.accounts[0]["access_token"], "Content-Type": "application/json"}
+        response = requests.get(self.base + "/posts", headers=headers, timeout=10)
+        self.assertEqual(response.status_code, 200)
+        response = requests.delete(self.base + "/users/" + self.accounts[0]["user"]["id"] + "/favorites/absent", headers=headers, timeout=10)
+        self.assertEqual(response.status_code, 200)
+
     def test_wrong_password_and_valid_login(self):
         self.call("POST", "/auth/login", status=401, json={"phone": "9000031000", "password": "wrong-password"})
         result = self.call("POST", "/auth/login", json={"phone": "9000031000", "password": TEST_PASSWORD, "role": "worker", "name": "Injected name"}).json()
