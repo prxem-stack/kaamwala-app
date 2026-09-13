@@ -98,6 +98,26 @@ class PasswordSecurity(unittest.TestCase):
         self.assertEqual(result["user"]["role"], "customer")
         self.assertEqual(result["user"]["name"], "QA customer")
 
+    def test_authenticated_job_chat_hire_complete_and_review(self):
+        customer, worker = self.accounts[0]["user"], self.accounts[1]["user"]
+        post = self.post()
+        before = self.call("GET", "/users/" + worker["id"], 1).json()
+        bid = self.call("POST", "/bids", 1, json={"post_id": post["id"], "worker_id": worker["id"], "amount": 500}).json()
+        self.call("POST", "/messages", 1, json={"post_id": post["id"], "from_user_id": worker["id"], "to_user_id": customer["id"], "text": "QA: Available today"})
+        messages = self.call("GET", "/messages", 0, params={"post_id": post["id"], "user_a": customer["id"], "user_b": worker["id"]}).json()
+        self.assertEqual(messages[0]["text"], "QA: Available today")
+        self.call("POST", "/bids/" + bid["id"] + "/accept", 0, params={"customer_id": customer["id"]})
+        self.assertEqual(self.call("GET", "/posts/" + post["id"], 1).json()["address"]["house_no"], "PRIVATE-HOUSE")
+        path = "/posts/" + post["id"] + "/status"
+        self.call("POST", path, 1, json={"actor_id": worker["id"], "status": "work_started"})
+        self.call("POST", path, 1, status=403, json={"actor_id": worker["id"], "status": "completed"})
+        for _ in range(2):
+            self.call("POST", path, 0, json={"actor_id": customer["id"], "status": "completed"})
+        after = self.call("GET", "/users/" + worker["id"], 1).json()
+        self.assertEqual(after["total_earnings"] - before["total_earnings"], 500)
+        self.assertEqual(after["jobs_completed"] - before["jobs_completed"], 1)
+        self.call("POST", "/reviews", 0, json={"post_id": post["id"], "from_user_id": customer["id"], "to_user_id": worker["id"], "rating": 5})
+
     def test_forged_session_rejected(self):
         response = requests.get(self.base + "/posts", headers={"Authorization": "Bearer fabricated"}, timeout=10)
         self.assertEqual(response.status_code, 401)
