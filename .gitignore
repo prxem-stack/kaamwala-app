@@ -1,0 +1,14 @@
+**/.env
+**/.env.*
+**/.venv*/
+**/__pycache__/
+**/node_modules/
+**/uploads/
+outputs/
+**/.expo/
+**/dist*/
+**/*.keystore
+**/*.jks
+**/*.p12
+**/*.mobileprovision
+**/local.properties
