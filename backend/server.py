@@ -144,6 +144,12 @@ async def admin_website():
         "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"})
 
 
+@app.get("/app-ads.txt", include_in_schema=False)
+async def advertising_sellers():
+    return FileResponse(ROOT_DIR / "public" / "app-ads.txt", media_type="text/plain",
+                        headers={"Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff"})
+
+
 @app.get("/privacy", include_in_schema=False)
 @app.get("/terms", include_in_schema=False)
 @app.get("/delete-account", include_in_schema=False)
