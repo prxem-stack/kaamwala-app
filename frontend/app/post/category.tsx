@@ -66,9 +66,10 @@ export default function CategoryStep() {
 
       {error ? <Text style={{ color: colors.error, padding: spacing.xl }}>{error}</Text> : null}
       {loading ? (
-        <ActivityIndicator style={{ marginTop: spacing.xxl }} color={colors.brand} />
+        <ActivityIndicator style={{ flex: 1 }} color={colors.brand} />
       ) : (
         <FlatList
+          style={{ flex: 1 }}
           data={cats}
           keyExtractor={(i) => i.id}
           numColumns={2}
@@ -121,7 +122,7 @@ const styles = StyleSheet.create({
   stepDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.border },
   stepActive: { backgroundColor: colors.brand },
   stepLine: { width: 40, height: 2, backgroundColor: colors.border, marginHorizontal: 4 },
-  grid: { padding: spacing.xl, gap: spacing.md, paddingBottom: 120 },
+  grid: { padding: spacing.xl, gap: spacing.md },
   tile: {
     ...shadow.card,
     backgroundColor: colors.surfaceSecondary,
@@ -141,8 +142,6 @@ const styles = StyleSheet.create({
     color: colors.onSurface,
   },
   footer: {
-    position: "absolute",
-    left: 0, right: 0, bottom: 0,
     padding: spacing.xl,
     backgroundColor: "transparent",
     borderTopWidth: 1,
