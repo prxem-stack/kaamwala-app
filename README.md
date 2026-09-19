@@ -10,7 +10,7 @@ Python 3.12.14, root directory `backend`. Install `requirements-production.txt` 
 
 Set APP_ENV=production, AUTH_MODE=password, USE_MOCK_DB=false, STORAGE_MODE=mongo, DB_NAME=kaamwala and MONGO_HOST, MONGO_USERNAME, MONGO_PASSWORD in the hosting dashboard. Alternatively, set MONGO_URL. Passwords and connection secrets must never be committed. Password characters are URL-encoded by the server. Use a MongoDB user restricted to readWrite in kaamwala and allow only the hosting outbound network. Health check: /api/health.
 
-Privacy, terms and deletion pages: /privacy, /terms, /delete-account. Phone identifiers are not SMS verified. Payments, premium purchases and ads are disabled in this release candidate.
+Privacy, terms and deletion pages: /privacy, /terms, /delete-account. Phone identifiers are not SMS verified. Payments and premium purchases are disabled. Production AdMob banner, interstitial and rewarded ads are enabled; rewarded ads can unlock a temporary ad-free period.
 
 ## Validation
 
