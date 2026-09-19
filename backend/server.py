@@ -153,6 +153,9 @@ async def advertising_sellers():
 @app.get("/privacy", include_in_schema=False)
 @app.get("/terms", include_in_schema=False)
 @app.get("/delete-account", include_in_schema=False)
+@app.get("/support", include_in_schema=False)
+@app.get("/community-guidelines", include_in_schema=False)
+@app.get("/legal", include_in_schema=False)
 async def public_information(request: Request):
     name = request.url.path.strip("/")
     return FileResponse(ROOT_DIR / "public" / f"{name}.html", headers={
