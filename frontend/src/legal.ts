@@ -1,8 +1,8 @@
 export const SUPPORT_EMAIL = "kaamwala.online@gmail.com";
 export const privacy = `KaamWala Privacy Policy
-Updated: 13 September 2026
+Updated: 19 September 2026
 
-KaamWala connects customers with local workers. For privacy, support or deletion help, contact kaamwala.online@gmail.com.
+KaamWala, developed by prxem-stack, connects customers with local workers. For privacy, support or deletion help, contact kaamwala.online@gmail.com.
 
 Data we use
 We store your name, phone number, account type, profile details, password hash and account recovery hash. We also store jobs, bids, reviews, reports, messages and images you choose to upload. We use this information to provide your account, show relevant jobs, arrange work, support conversations and investigate reports.
@@ -14,7 +14,7 @@ What other people see
 Signed-in users can see profile names, skills, portfolio photos, reviews and active job details. Your phone is shown on a job when you select the call contact option. Messages and chat images are accessible to the conversation participants. Authorized support administrators can review relevant messages and images when investigating a report. Phone numbers are login identifiers and are not verified by SMS.
 
 Service providers
-Render hosts the service and MongoDB Atlas stores account data and images. These providers process data to operate the service. KaamWala uses Google AdMob to show sponsored ads in discovery listings. Google and its advertising partners may process IP address (including approximate location), device and advertising identifiers, ad interactions and diagnostics for ad delivery, measurement and fraud prevention. We request non-personalized ads and do not send your phone number, messages, job details or precise location as ad targeting data. Non-personalized ads can still use identifiers for measurement and fraud prevention. Where required, a consent form appears before requesting ads; you can revisit available choices in Profile > Ad privacy choices. See https://policies.google.com/privacy and https://policies.google.com/technologies/ads for Google’s practices. This release does not process in-app payments. We may disclose data when required by law or to address abuse and security incidents.
+Render hosts the service and MongoDB Atlas stores account data and images. These providers process data to operate the service. KaamWala uses Google AdMob to show sponsored ads in discovery listings. Google and its advertising partners may process IP address (including approximate location), device and advertising identifiers, ad interactions and diagnostics for ad delivery, measurement and fraud prevention. We request non-personalized ads and do not send your phone number, messages, job details or precise location as ad targeting data. Non-personalized ads can still use identifiers for measurement and fraud prevention. Where required, a consent form appears before requesting ads; you can revisit available choices in Profile > Ad privacy choices. See https://policies.google.com/privacy and https://policies.google.com/technologies/ads for Google’s practices. This release does not process in-app payments. Banner, interstitial and rewarded ads may appear; a completed rewarded ad can unlock a temporary ad-free period and is not a paid subscription. We may disclose data when required by law or to address abuse and security incidents.
 
 Retention and control
 Account data is kept while your account exists. Sessions expire after seven days and temporary sign-in rate-limit records expire after about 30 minutes. Delete your account from Profile > Delete account, or use the public account deletion page. Deletion removes your profile, credentials, uploads, jobs, bids, messages and reviews from the active database. Another customer's job may remain with your worker assignment removed. Provider operational logs can persist under the provider's retention practices. Copies already saved by another person cannot be recalled.
@@ -25,8 +25,8 @@ Passwords are stored as salted hashes. Native apps store session tokens in secur
 Eligibility and changes
 KaamWala is intended for adults aged 18 or older. Changes to this policy will be published here with an updated date.`;
 
-export const terms = `KaamWala Terms & Support
-Updated: 13 September 2026
+export const terms = `KaamWala Terms of Use & Support
+Updated: 19 September 2026
 
 Contact: kaamwala.online@gmail.com
 
@@ -36,7 +36,7 @@ KaamWala helps customers and independent workers find each other. Agree on the w
 
 Do not post illegal services, misleading claims, discriminatory content, harassment, threats, private information belonging to others or images you do not have permission to share. Use Report / block from a job or chat to report abuse and block an account. Manage blocked accounts from Profile > Safety & blocked accounts. Contact support about disputes or an ongoing work agreement. We may restrict accounts or remove content that violates these rules.
 
-This release has no paid premium purchase or in-app payment service. Do not send money based only on a profile or an unconfirmed promise. You remain responsible for fulfilling the agreements you make with other users.
+This release has no paid premium purchase or in-app payment service. Any Premium price shown without an enabled checkout is an informational future option and creates no purchase. Rewarded ads may unlock a temporary ad-free period. Do not send money based only on a profile or an unconfirmed promise. You remain responsible for fulfilling the agreements you make with other users.
 
 You can delete your account from Profile > Delete account. Deletion is permanent and may cancel an ongoing job assignment. Complete or settle any ongoing work with the other person before deleting your account.
 
