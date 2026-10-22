@@ -42,6 +42,7 @@ type Ctx = {
   recover: (phone: string, code: string, password: string) => Promise<string | undefined>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
+  updateLocalUser: (updates: Partial<User>) => Promise<void>;
 };
 
 const AuthContext = createContext<Ctx | null>(null);
@@ -61,29 +62,47 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        const token = await tokenStorage.get();
+        // SecureStore can occasionally stall on a device after restore/OS
+        // migration. Bound startup reads so the router never sits on a
+        // permanent splash spinner; retain the cached profile if available.
+        const withTimeout = <T,>(promise: Promise<T>, fallback: T, ms = 5_000) =>
+          Promise.race<T>([
+            promise,
+            new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+          ]);
+        const raw = await withTimeout(AsyncStorage.getItem(STORAGE_KEY), null);
+        const token = await withTimeout(tokenStorage.get(), null);
         if (raw && token) {
-          setSessionToken(token);
           const saved = JSON.parse(raw);
+          setSessionToken(token, saved.id);
           try { setUser(await api.getUser(saved.id)); } catch (error) {
             if (error instanceof ApiError && [401, 404].includes(error.status)) {
               await tokenStorage.clear();
               await AsyncStorage.removeItem(STORAGE_KEY);
               setSessionToken(null);
             } else {
+              // Network outages should not block opening the app. Keep the
+              // user's last cached profile and allow screens to retry APIs.
               setUser(saved);
             }
           }
-        } else { await AsyncStorage.removeItem(STORAGE_KEY); }
-      } catch {}
-      setLoading(false);
+        } else if (raw) {
+          // A timed-out/unavailable secure token read should not erase user
+          // data. The user can still enter the app and sign in again if needed.
+          const saved = JSON.parse(raw);
+          setUser(saved);
+        }
+      } catch (error) {
+        console.warn("[KaamWalaAuth] Session restore skipped", error);
+      } finally {
+        setLoading(false);
+      }
     })();
   }, []);
 
   const acceptSession = async (result: { user: User; access_token: string; recovery_code?: string }) => {
     await tokenStorage.set(result.access_token);
-    setSessionToken(result.access_token);
+    setSessionToken(result.access_token, result.user.id);
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(result.user));
     setUser(result.user);
     return result.recovery_code;
@@ -111,8 +130,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(u);
   };
 
+  const updateLocalUser = async (updates: Partial<User>) => {
+    if (!user) return;
+    const next = { ...user, ...updates };
+    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    setUser(next);
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, recover, logout, refresh }}>
+    <AuthContext.Provider value={{ user, loading, login, recover, logout, refresh, updateLocalUser }}>
       {children}
     </AuthContext.Provider>
   );
