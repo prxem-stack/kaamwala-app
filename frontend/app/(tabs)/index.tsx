@@ -237,6 +237,7 @@ export default function Home() {
       </View>
 
       <ScrollView
+        style={{ flex: 1 }}
         contentContainerStyle={{ paddingBottom: 140 }}
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.brand} />}
@@ -441,7 +442,7 @@ const styles = StyleSheet.create({
   heroWrap: {
     ...shadow.card,
     marginHorizontal: spacing.xl,
-    height: 208,
+    minHeight: 208,
     borderRadius: radius.lg,
     overflow: "hidden",
   },
@@ -452,7 +453,7 @@ const styles = StyleSheet.create({
   summaryTitle: { fontSize: 14, fontWeight: "800", color: colors.onSurface },
   summarySub: { fontSize: 11, color: colors.onSurfaceMuted, marginTop: 2 },
   hero: { width: "100%", height: "100%" },
-  heroContent: { position: "absolute", left: spacing.lg, right: spacing.lg, bottom: spacing.lg },
+  heroContent: { padding: spacing.lg, justifyContent: "center" },
   heroTitle: { color: colors.brand, fontSize: 27, fontWeight: "800", lineHeight: 34, letterSpacing: -0.5 },
   heroSub: { color: colors.onSurfaceMuted, fontSize: 13, marginTop: spacing.xs, opacity: 0.9 },
   exploreBtn: {
