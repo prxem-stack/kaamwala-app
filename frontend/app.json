@@ -2,14 +2,14 @@
   "expo": {
     "name": "KaamWala",
     "slug": "kaamwala",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "kaamwala",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
-      "buildNumber": "2",
+      "buildNumber": "9",
       "supportsTablet": true,
       "bundleIdentifier": "com.emergent.authportal.jkp8gx",
       "infoPlist": {
@@ -22,7 +22,7 @@
       }
     },
     "android": {
-      "versionCode": 2,
+      "versionCode": 11,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#000000"
