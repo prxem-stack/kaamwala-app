@@ -54,10 +54,25 @@ export default function DetailsStep() {
 
   const onNext = () => {
     setErr("");
-    if (!desc.trim()) return setErr("Please describe the work");
+    if (!desc.trim()) {
+      const message = "Please describe the work";
+      setErr(message);
+      Alert.alert("Work details required", message);
+      return;
+    }
     const p = parseInt(price, 10);
-    if (!p || p <= 0) return setErr("Enter a valid price");
-    if (!categoryId) return setErr("Please select a category again");
+    if (!p || p <= 0) {
+      const message = "Enter a valid price";
+      setErr(message);
+      Alert.alert("Work details required", message);
+      return;
+    }
+    if (!categoryId) {
+      const message = "Please select a category again";
+      setErr(message);
+      Alert.alert("Work details required", message);
+      return;
+    }
     router.push({
       pathname: "/post/contact",
       params: {
@@ -97,7 +112,13 @@ export default function DetailsStep() {
           <View style={styles.stepDot} />
         </View>
 
-        <ScrollView contentContainerStyle={{ padding: spacing.xl, paddingBottom: 140 }}>
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ padding: spacing.xl, paddingBottom: 140 }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
+        >
+          {err ? <Text accessibilityRole="alert" style={styles.errBanner}>{err}</Text> : null}
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{categoryName}</Text>
           </View>
@@ -159,7 +180,6 @@ export default function DetailsStep() {
           </View>
           <View style={styles.photoRow}>{photos.map((p) => <PrivateImage key={p} uri={p} style={styles.photo} contentFit="cover" />)}</View>
 
-          {err ? <Text style={styles.err}>{err}</Text> : null}
         </ScrollView>
 
         <View style={styles.footer}>
@@ -223,7 +243,17 @@ const styles = StyleSheet.create({
   addPhotoText: { color: colors.brand, fontWeight: "700", fontSize: 12 },
   photoRow: { flexDirection: "row", gap: spacing.sm },
   photo: { width: 76, height: 76, borderRadius: radius.md, backgroundColor: colors.border },
-  err: { color: colors.error, marginTop: spacing.md, fontSize: 13 },
+  errBanner: {
+    color: colors.error,
+    backgroundColor: "rgba(255, 80, 80, 0.12)",
+    borderWidth: 1,
+    borderColor: colors.error,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    marginBottom: spacing.md,
+    fontSize: 13,
+    fontWeight: "600",
+  },
   footer: {
     padding: spacing.xl,
     backgroundColor: "transparent",
