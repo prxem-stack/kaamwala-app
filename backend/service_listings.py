@@ -1,10 +1,12 @@
 """Worker-owned service listings, separate from customer job requests."""
 from datetime import datetime, timezone
 from uuid import uuid4
+from typing import Optional
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field
 
 class ServiceIn(BaseModel):
+    id: Optional[str] = None
     category_id: str
     description: str = Field(min_length=10, max_length=2000)
     rate: int = Field(gt=0, le=1000000)
@@ -18,12 +20,19 @@ def register_services(router, db, auth, categories):
         user = request.state.account
         if not user or user.get('role') != 'worker':
             raise HTTPException(403, 'Only workers can post services')
+        if payload.id:
+            existing = await db.service_listings.find_one({'id': payload.id})
+            if existing:
+                if existing.get('user_id') != user['id']:
+                    raise HTTPException(409, 'This offline service ID is already in use')
+                existing.pop('_id', None)
+                return existing
         category = next((c for c in categories if c['id'] == payload.category_id), None)
         if not category or len(payload.description.strip()) < 10 or len(payload.city.strip()) < 2 or len(payload.area.strip()) < 2:
             raise HTTPException(400, 'Choose a category and enter service details, city and area')
         for photo in payload.photos:
             await auth.own_upload(photo, user['id'], 'service')
-        doc = dict(id=str(uuid4()), user_id=user['id'], category_name=category['name'], **payload.model_dump())
+        doc = dict(id=payload.id or str(uuid4()), user_id=user['id'], category_name=category['name'], **payload.model_dump(exclude={'id'}))
         doc.update(description=payload.description.strip(), city=payload.city.strip(), area=payload.area.strip(), created_at=datetime.now(timezone.utc).isoformat())
         await db.service_listings.insert_one(doc.copy())
         return doc
