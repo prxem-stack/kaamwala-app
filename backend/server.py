@@ -318,6 +318,7 @@ class WorkPost(BaseModel):
 
 
 class CreateWorkPostIn(BaseModel):
+    id: Optional[str] = None
     user_id: str
     category_id: str
     description: str
@@ -352,6 +353,7 @@ class Bid(BaseModel):
 
 
 class CreateBidIn(BaseModel):
+    id: Optional[str] = None
     post_id: str
     worker_id: str
     amount: int = Field(gt=0, le=10000000)
@@ -372,6 +374,7 @@ class Message(BaseModel):
 
 
 class SendMessageIn(BaseModel):
+    id: Optional[str] = None
     post_id: str
     from_user_id: str
     to_user_id: str
@@ -574,6 +577,12 @@ async def update_user(user_id: str, payload: UpdateProfileIn):
 # Work posts
 @api_router.post("/posts", response_model=WorkPost)
 async def create_post(payload: CreateWorkPostIn):
+    if payload.id:
+        existing = await db.posts.find_one({"id": payload.id})
+        if existing:
+            if existing.get("user_id") != payload.user_id:
+                raise HTTPException(status_code=409, detail="This offline post ID is already in use")
+            return WorkPost(**_clean(existing))
     user = await db.users.find_one({"id": payload.user_id})
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -585,6 +594,7 @@ async def create_post(payload: CreateWorkPostIn):
     for photo in payload.photos:
         await authentication.own_upload(photo, payload.user_id, "job")
     post = WorkPost(
+        id=payload.id or str(uuid.uuid4()),
         user_id=payload.user_id,
         user_name=user["name"],
         category_id=payload.category_id,
@@ -649,6 +659,12 @@ async def list_user_posts(user_id: str):
 # Bids
 @api_router.post("/bids", response_model=Bid)
 async def create_bid(payload: CreateBidIn):
+    if payload.id:
+        existing = await db.bids.find_one({"id": payload.id})
+        if existing:
+            if existing.get("worker_id") != payload.worker_id or existing.get("post_id") != payload.post_id:
+                raise HTTPException(status_code=409, detail="This offline bid ID is already in use")
+            return Bid(**_clean(existing))
     post = await db.posts.find_one({"id": payload.post_id})
     if not post:
         raise HTTPException(status_code=404, detail="Post not found")
@@ -668,6 +684,7 @@ async def create_bid(payload: CreateBidIn):
     if await db.bids.find_one({"post_id": payload.post_id, "worker_id": payload.worker_id}):
         raise HTTPException(status_code=409, detail="You already bid on this work")
     bid = Bid(
+        id=payload.id or str(uuid.uuid4()),
         post_id=payload.post_id,
         worker_id=payload.worker_id,
         worker_name=worker["name"],
@@ -748,6 +765,14 @@ async def complete_post(post_id: str, customer_id: str):
 # Messages
 @api_router.post("/messages", response_model=Message)
 async def send_message(payload: SendMessageIn):
+    if payload.id:
+        existing = await db.messages.find_one({"id": payload.id})
+        if existing:
+            if (existing.get("from_user_id") != payload.from_user_id or
+                    existing.get("to_user_id") != payload.to_user_id or
+                    existing.get("post_id") != payload.post_id):
+                raise HTTPException(status_code=409, detail="This offline message ID is already in use")
+            return Message(**_clean(existing))
     sender = await db.users.find_one({"id": payload.from_user_id})
     if not sender:
         raise HTTPException(status_code=404, detail="Sender not found")
@@ -758,6 +783,7 @@ async def send_message(payload: SendMessageIn):
     if payload.image_url:
         await authentication.own_upload(payload.image_url, payload.from_user_id, "chat")
     msg = Message(
+        id=payload.id or str(uuid.uuid4()),
         post_id=payload.post_id,
         from_user_id=payload.from_user_id,
         to_user_id=payload.to_user_id,
