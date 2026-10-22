@@ -1,6 +1,6 @@
 # KaamWala Store Compliance
 
-Updated: 19 September 2026
+Updated: 22 October 2026
 
 Package / bundle ID: `com.emergent.authportal.jkp8gx`
 Support: `kaamwala.online@gmail.com`
@@ -97,3 +97,8 @@ Security and controls:
 - Keep store screenshots current and free of debug/local-server content.
 - Complete Play Console Data Safety and account-deletion forms before submitting.
 - Confirm support email remains monitored.
+
+
+## Release readiness
+
+Store descriptions and the seven-screen screenshot storyboard are in `STORE-LISTING-DRAFT.md`. Current build/package identities conflict with retained archive metadata; see `outputs/store-release/RELEASE-READINESS.md`. Do not submit a binary until its bundle/package ID matches the existing store record and the exact release build has passed device QA.

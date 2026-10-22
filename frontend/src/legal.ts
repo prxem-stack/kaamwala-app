@@ -1,11 +1,14 @@
 export const SUPPORT_EMAIL = "kaamwala.online@gmail.com";
 export const privacy = `KaamWala Privacy Policy
-Updated: 19 September 2026
+Updated: 22 October 2026
 
 KaamWala, developed by prxem-stack, connects customers with local workers. For privacy, support or deletion help, contact kaamwala.online@gmail.com.
 
 Data we use
 We store your name, phone number, account type, profile details, password hash and account recovery hash. We also store jobs, bids, reviews, reports, messages and images you choose to upload. We use this information to provide your account, show relevant jobs, arrange work, support conversations and investigate reports.
+
+Offline use and device storage
+When you use KaamWala offline, the app may keep up to 50 recently viewed API responses (which can include profile, job, bid, service or conversation data) and eligible text-only actions you create, such as posts, bids, messages, services or profile edits, in private app storage on your device. Queued actions are associated with your signed-in account and are sent to our service when connectivity returns and you sign in. Photos and messages with images are not queued offline. In this release, this local cache and queue can remain after sign-out or server-side account deletion. Clear KaamWala's app storage or uninstall it to remove them. If you share your device, clear its app storage after use and protect it with a screen lock.
 
 Location and photos
 You can enter a city manually. If you allow location access, we use your location to find nearby work and can attach it to jobs you post. Other workers see approximate job coordinates and your area; the hired worker can see the detailed job address. Photo access is used for images you select. Do not upload Aadhaar, financial information or other government identity documents. Optional skill certificates are accessible to your account and authorized administrators.
